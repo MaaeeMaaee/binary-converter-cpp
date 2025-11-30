@@ -32,6 +32,19 @@ int convert_to_binary(bool type, string input) {
         return 1; // non-zero return to indicate error
     }
 
+    if (value == 0) {
+        cout << "Binary: 0\n";
+        return 0;
+    }
+    string bin="";
+    while(value){
+        // (value & 1) extracts the least significant bit (0 or 1).
+        // Prepend corresponding character to the binary string.
+        bin.insert(bin.begin(),(value&1)?'1':'0');
+        value>>=1; //moves down the string
+    }
+    cout << "Binary: " << bin << '\n';
+}
 
 
 int main() {
