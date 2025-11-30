@@ -4,15 +4,13 @@
 
 using namespace std;
 
-// parse_input
-// - Purpose: Decide whether the provided input string should be interpreted as
-//   decimal or hexadecimal.
-// - Parameter: input - the raw user input string
-// - Return: true  -> treat as decimal
-//           false -> treat as hexadecimal (when input begins with "0x")
 
-bool parse_input(const std::string& input) {
-    
+bool parse_input(const std::string& input) { //returns true if decimal, false if hex
+    if (input[0] == '0' && input[1] == 'x') {
+        return false; // prefix "0x" found -> is hex
+    }
+    return true;
+}
 int convert_to_binary(bool type, string input) {
     
 
