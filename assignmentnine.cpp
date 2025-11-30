@@ -6,8 +6,8 @@ using namespace std;
 
 
 bool parse_input(const std::string& input) { //returns true if decimal, false if hex
-    if (input[0] == '0' && input[1] == 'x') {
-        return false; // prefix "0x" found -> is hex
+    if (input.size() >= 2 && input[0] == '0' && input[1] == 'x') {
+        return false; // prefix "0x" found -> interpret as hex
     }
     return true;    // otherwise decimal
 }
@@ -18,7 +18,9 @@ int convert_to_binary(bool type, string input) {
     try{
     if(!type){
          // Parse in base 16 (hexadecimal)
-        input = input.substr(2);
+       if (input.size() >= 2 && input[0] == '0' && input[1] == 'x') {
+                input = input.substr(2); // remove "0x" prefix
+            }
         value = stoull(input, nullptr, 16); //turns the input into number/decimal
     } else {
          // Parse in base 10 (decimal)
