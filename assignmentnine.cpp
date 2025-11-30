@@ -12,9 +12,14 @@ bool parse_input(const std::string& input) { //returns true if decimal, false if
     return true;
 }
 int convert_to_binary(bool type, string input) {
+    int value = 0;
     if(!type){
         input = input.substr(2);
+        value = stoull(input, nullptr, 16); //turns the input into number/decimal
+    } else {
+        value = stoull(input, nullptr, 10); // turns the input into a number
     }
+    
 
 int main() {
     // Read a token from stdin 
@@ -22,4 +27,5 @@ int main() {
     cout << "Enter a number (decimal or 0xHEX): ";
 
     convert_to_binary(parse_input(store), store);
+    return 0;
 }
