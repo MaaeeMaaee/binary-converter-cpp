@@ -14,9 +14,10 @@ bool parse_input(const std::string& input) { //returns true if decimal, false if
 int convert_to_binary(bool type, string input) {
     // type == true  -> decimal
     // type == false -> hex
-    int value = 0;
-    try{
-    if(!type){
+    unsigned long long value = 0;
+
+    try {
+        if (!type) {
          // Parse in base 16 (hexadecimal)
        if (input.size() >= 2 && input[0] == '0' && input[1] == 'x') {
                 input = input.substr(2); // remove "0x" prefix
@@ -24,8 +25,8 @@ int convert_to_binary(bool type, string input) {
         value = stoull(input, nullptr, 16); //turns the input into number/decimal
     } else {
          // Parse in base 10 (decimal)
-        value = stoull(input, nullptr, 10); // turns the input into a number
-    }
+        value = stoull(input, nullptr, 10);
+        }
     } catch (const std::exception& e) {
         // Catch errors by stoull
         cerr << "Invalid numeric input: " << e.what() << '\n';
@@ -36,14 +37,15 @@ int convert_to_binary(bool type, string input) {
         cout << "Binary: 0\n";
         return 0;
     }
-    string bin="";
-    while(value){
+    string bin;
+    while (value) {
         // (value & 1) extracts the least significant bit (0 or 1).
         // Prepend corresponding character to the binary string.
-        bin.insert(bin.begin(),(value&1)?'1':'0');
-        value>>=1; //moves down the string
+        bin.insert(bin.begin(), (value & 1) ? '1' : '0');
+        value >>= 1; //moves down the string
     }
     cout << "Binary: " << bin << '\n';
+    return 0; // success
 }
 
 
@@ -55,5 +57,6 @@ int main() {
     string store;
     cout << "Enter a number (decimal or 0xHEX): ";
     cin >> store;
-    return convert_to_binary(parse_input(store), store);
+    int res = convert_to_binary(parse_input(store), store);
+    return res;
 }
